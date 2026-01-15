@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from sqlalchemy import create_engine, MetaData, Table
 import sqlalchemy
@@ -11,7 +12,7 @@ def table_exists(engine, table_name):
 
 def main():
     try:
-        path = './data_2022_oct.csv'
+        path = f'/goinfre/{os.getenv("USER")}/subject/customer/data_2022_oct.csv'
         tableName = 'data_2022_oct'
         engine = create_engine('postgresql://lengarci:mysecretpassword@localhost:5432/piscineds')
         if not table_exists(engine, tableName):
